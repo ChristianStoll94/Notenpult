@@ -426,7 +426,7 @@ function renderSheet(){
     // staff
     for(let k=0;k<5;k++){parts.push(`<line class="ln" x1="4" x2="${xEnd}" y1="${T0+k*G}" y2="${T0+k*G}"/><line class="ln" x1="4" x2="${xEnd}" y1="${B0+k*G}" y2="${B0+k*G}"/>`)}
     parts.push(`<line class="bl" x1="4" x2="4" y1="${T0}" y2="${BB}"/><path d="M2 ${T0} q-6 ${(BB-T0)/4} -1 ${(BB-T0)/2} q-5 ${(BB-T0)/4} 1 ${(BB-T0)/2}" fill="none" stroke="currentColor" style="stroke:var(--ink)" stroke-width="2"/>`);
-    parts.push(`<text class="mus" x="7" y="${TB-G}" font-size="${G*4.1}">𝄞</text><text class="mus" x="7" y="${B0+G}" font-size="${G*4.1}">𝄢</text>`);
+    parts.push(`<text class="mus" x="7" y="${TB}" font-size="${G*4.1}">𝄞</text><text class="mus" x="7" y="${B0+G*3.7}" font-size="${G*4.1}">𝄢</text>`);
     const ks=s.key>0?'s':'f';for(let k=0;k<nk;k++){const xx=32+k*8;parts.push(`<text class="mus" x="${xx}" y="${yOf('t',KS.t[ks][k])+4}" font-size="15">${s.key>0?'♯':'♭'}</text><text class="mus" x="${xx}" y="${yOf('b',KS.b[ks][k])+4}" font-size="15">${s.key>0?'♯':'♭'}</text>`)}
     if(si===0){const xx=32+nk*8+2;[T0,B0].forEach(y0=>parts.push(`<text x="${xx}" y="${y0+17}" font-size="19" font-weight="800" font-family="Georgia,serif">${s.num}</text><text x="${xx}" y="${y0+35}" font-size="19" font-weight="800" font-family="Georgia,serif">${s.den}</text>`))}
     if(measureNo(ms[0])>0)parts.push(`<text class="mn" x="8" y="${T0-14}">${measureNo(ms[0])}</text>`);
@@ -633,7 +633,7 @@ function nextT(){const L=TL.find(l=>l.id===tlevel);let it;do{it=L.it[Math.floor(
   T.cur={raw:it[0],n:pn(name),st:it[1],t0:performance.now(),miss:0};setHints([]);drawT()}
 function drawT(){const n=T.cur.n,st=T.cur.st;const parts=[];const ox=0;
   for(let k=0;k<5;k++)parts.push(`<line class="ln" x1="10" x2="290" y1="${T0+k*G}" y2="${T0+k*G}"/><line class="ln" x1="10" x2="290" y1="${B0+k*G}" y2="${B0+k*G}"/>`);
-  parts.push(`<line class="ln" x1="10" x2="10" y1="${T0}" y2="${BB}" style="stroke-width:1.5"/><text class="mus" x="14" y="${TB-G}" font-size="${G*4.1}">𝄞</text><text class="mus" x="14" y="${B0+G}" font-size="${G*4.1}">𝄢</text>`);
+  parts.push(`<line class="ln" x1="10" x2="10" y1="${T0}" y2="${BB}" style="stroke-width:1.5"/><text class="mus" x="14" y="${TB}" font-size="${G*4.1}">𝄞</text><text class="mus" x="14" y="${B0+G*3.7}" font-size="${G*4.1}">𝄢</text>`);
   const x=170,y=yOf(st,n.dn),lines=[];if(st==='t'){for(let k=28;k>=n.dn;k-=2)lines.push(k);for(let k=40;k<=n.dn;k+=2)lines.push(k)}else{for(let k=16;k>=n.dn;k-=2)lines.push(k);for(let k=28;k<=n.dn;k+=2)lines.push(k)}
   lines.forEach(k=>parts.push(`<line class="ln" x1="${x-13}" x2="${x+13}" y1="${yOf(st,k)}" y2="${yOf(st,k)}"/>`));
   if(n.alt)parts.push(`<text class="mus" x="${x-24}" y="${y+5}" font-size="17">${n.alt>0?'♯':'♭'}</text>`);
